@@ -38,13 +38,13 @@ function pomo() {
         localStorage.setItem("mymin", minutes);
         
     } else if (seconds === 0 && minutes === 0) {
-        // Timer finished
+        
         clearInterval(timer);
         alert("Pomodoro Complete! 🎉");
     }
 }
 
-// Load saved timer on page load
+
 function loadSavedTimer() {
     let savedMin = localStorage.getItem("mymin");
     let savedSec = localStorage.getItem("mysec");
@@ -61,5 +61,5 @@ function loadSavedTimer() {
     Sec.innerText = seconds;
 }
 
-// Call this when page loads
-loadSavedTimer();
+
+loadSavedTimer
