@@ -6,8 +6,8 @@ let Sec = document.getElementById("sec");
 let isrunning = false;
 
 // ✅ CHANGE 1: LOAD saved values from localStorage (ADD THESE 6 LINES)
-let savedMinutes = localStorage.getItem("mysec");
-let savedSeconds = localStorage.getItem("mymin");
+let savedMinutes = localStorage.getItem("mymin");
+let savedSeconds = localStorage.getItem("mysec");
 
 if(savedMinutes !== null && savedSeconds !== null) {
     minutes = parseInt(savedMinutes);
