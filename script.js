@@ -1,107 +1,65 @@
-let minutes =25;
+let minutes = 25;
 let seconds = 0;
-let timer;
-let Min =document.getElementById("min");
+let timer; // Declare timer in global scope
+
+let Min = document.getElementById("min");
 let Sec = document.getElementById("sec");
-<<<<<<< HEAD
-Min.innerText =minutes;
-Sec.innerText =seconds;
-function startpomodoro(){
-   
-     timer = setInterval(pomo, 1000);
+
+Min.innerText = minutes;
+Sec.innerText = seconds;
+
+function startpomodoro() {
+    // Clear any existing timer before starting new one
+    if (timer) clearInterval(timer);
+    timer = setInterval(pomo, 1000);
 }
- function pomo(){
-        let Min =document.getElementById("min");
-    let Sec = document.getElementById("sec");
-=======
-let isrunning = false;
 
-
-let savedmin =localStorage.getItem("mymin");
-let savedsec =localStorage.getItem("mysec");
-
-
-if(savedmin!==null && savedsec!==null){
-    minutes = parseInt(savedmin);
-    seconds = parseInt(savedsec);
-    Min.innerText =minutes;
-    Sec.innerText =seconds;
-}
-localStorage.setItem("mymin",minutes);
-localStorage.setItem("mysec",seconds);
-
-Min.innerText =minutes;
-Sec.innerText =seconds;
-function startpomodoro(){
-    if(isrunning == false){
-     timer = setInterval(pomo, 1000);
-      isrunning = true;
-    }else{
-
-    }
-}
- function pomo(){
+function pomo() {
+    // Don't redeclare minutes/seconds - use global variables
     
->>>>>>> localstorage
-    if(seconds==0 && minutes>0){
-        seconds=59;
-        minutes=minutes-1;
-        localStorage.setItem("mysec",seconds);
-        localStorage.setItem("mymin",minutes);
-<<<<<<< HEAD
-        Sec.innerText =localStorage.getItem("mysec");
-        Min.innerText =localStorage.getItem("mymin");
-=======
-        Sec.innerText =seconds;
-        Min.innerText =minutes;
-        console.log(localStorage.getItem("mysec"))
-        console.log(localStorage.getItem("mymin"))
+    if (seconds === 0 && minutes > 0) {
+        seconds = 59;
+        minutes = minutes - 1;
         
->>>>>>> localstorage
-
-    }else if(seconds>0 && minutes>0){
-        seconds=seconds-1;
-        Sec.innerText =seconds
-<<<<<<< HEAD
-    }else{
+        // Update display
+        Sec.innerText = seconds;
+        Min.innerText = minutes;
+        
+        // Save to localStorage
+        localStorage.setItem("mysec", seconds);
+        localStorage.setItem("mymin", minutes);
+        
+    } else if (seconds > 0) {
+        seconds = seconds - 1;
+        Sec.innerText = seconds;
+        
+        // Save current state
+        localStorage.setItem("mysec", seconds);
+        localStorage.setItem("mymin", minutes);
+        
+    } else if (seconds === 0 && minutes === 0) {
+        // Timer finished
         clearInterval(timer);
-=======
-        localStorage.setItem("mysec",seconds);
-        localStorage.setItem("mymin",minutes)
-        console.log(localStorage.getItem("mysec"))
-        console.log(localStorage.getItem("mymin"))
-    }else{
-        clearInterval(timer);
-        isrunning = false;
->>>>>>> localstorage
-      }
+        alert("Pomodoro Complete! 🎉");
     }
+}
 
-    function restartpomo(){
-      clearInterval(timer);
-      minutes = 25;
-      seconds = 0;
-<<<<<<< HEAD
-      Sec.innerText =seconds
-      Min.innerText =minutes
+// Load saved timer on page load
+function loadSavedTimer() {
+    let savedMin = localStorage.getItem("mymin");
+    let savedSec = localStorage.getItem("mysec");
+    
+    if (savedMin !== null && savedSec !== null) {
+        minutes = parseInt(savedMin);
+        seconds = parseInt(savedSec);
+    } else {
+        minutes = 25;
+        seconds = 0;
     }
-    function stoppomo(){
-        clearInterval(timer);
-    }
+    
+    Min.innerText = minutes;
+    Sec.innerText = seconds;
+}
 
-=======
-      localStorage.setItem("mymin",minutes);
-      localStorage.setItem("mysec", seconds);
-      Sec.innerText =seconds;
-      Min.innerText =minutes;
-      isrunning =false;
-    }
-    function stoppomo(){
-        clearInterval(timer);
-
-        localStorage.setItem("mymin",minutes);
-        localStorage.setItem("mysec",seconds);
-        isrunning=false;
-    }
-   
->>>>>>> localstorage
+// Call this when page loads
+loadSavedTimer();
